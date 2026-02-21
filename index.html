@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NSTQ CINEMA </title>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#fff;
+      color:#111;
+    }
+
+    header{
+      padding:16px 26px;
+      border-bottom:1px solid #ddd;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      position:sticky;
+      top:0;
+      background:white;
+      z-index:100;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+
+    .logo-line{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:22px;
+      font-weight:900;
+    }
+
+    .sub{
+      font-size:13px;
+      color:gray;
+      font-weight:normal;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:13px;
+      transition:0.15s;
+    }
+    .btn:active{transform:scale(0.97)}
+    .btn.dark{background:#111;color:white}
+    .btn.gray{background:#f2f2f2;border:1px solid #ccc}
+    .btn.red{background:#e60000;color:white}
+    .btn.blue{background:#007bff;color:white}
+    .btn.green{background:#0b8a3d;color:white}
+
+    main{padding:18px 35px}
+
+    .stepbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .step{
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid #ddd;
+      font-weight:bold;
+      font-size:13px;
+      background:#fafafa;
+    }
+    .step.active{
+      border:1px solid #111;
+      background:#111;
+      color:white;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap:16px;
+    }
+
+    .card{
+      border:1px solid #ddd;
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+      background:white;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .movie{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .poster{
+      width:92px;
+      height:128px;
+      object-fit:cover;
+      border-radius:14px;
+      border:1px solid #ddd;
+      background:#f2f2f2;
+      flex-shrink:0;
+    }
+
+    .movie h2{
+      margin:0;
+      font-size:18px;
+      line-height:1.2;
+      font-weight:900;
+      word-break:break-word;
+    }
+
+    .meta{
+      color:gray;
+      font-size:13px;
+      margin-top:5px;
+      line-height:1.3;
+    }
+
+    .tags{
+      margin-top:7px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tag{
+      font-size:12px;
+      font-weight:bold;
+      padding:5px 10px;
+      border-radius:999px;
+      background:#f2f2f2;
+      border:1px solid #ddd;
+    }
+
+    .type-line{
+      margin-top:8px;
+      font-size:13px;
+      font-weight:900;
+      color:#222;
+    }
+
+    .rap-line{
+      margin-top:4px;
+      font-size:13px;
+      font-weight:900;
+      color:#0b3a9b;
+    }
+
+    .times{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .time-btn{
+      padding:8px 12px;
+      border-radius:14px;
+      border:2px solid #cfcfcf;
+      background:white;
+      cursor:pointer;
+      font-weight:900;
+      font-size:13px;
+      transition:0.15s;
+      min-width:70px;
+      text-align:center;
+    }
+
+    .time-btn.available{
+      border-color:#0b8a3d;
+      color:#0b8a3d;
+      background:#f2fff7;
+    }
+
+    .time-btn.soldout{
+      border-color:#e60000;
+      color:#e60000;
+      background:#ffecec;
+      cursor:not-allowed;
+      opacity:0.95;
+    }
+
+    .time-btn:hover{transform:scale(1.03)}
+    .time-btn.soldout:hover{transform:none}
+
+    .edit-mini{
+      position:absolute;
+      top:12px;
+      right:12px;
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      background:#f2f2f2;
+      cursor:pointer;
+      font-weight:900;
+    }
+
+    .warn-box{
+      border:1px solid #e60000;
+      background:#ffecec;
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      color:#b00000;
+      font-size:13px;
+      margin-bottom:14px;
+    }
+
+    .screen{
+      text-align:center;
+      padding:12px;
+      border-radius:14px;
+      background:#111;
+      color:white;
+      font-weight:900;
+      margin-bottom:14px;
+      letter-spacing:2px;
+    }
+
+    .seat-area{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:center;
+      padding:8px 0;
+    }
+
+    .row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .row-label{
+      width:22px;
+      font-weight:900;
+      color:#555;
+    }
+
+    .seat{
+      width:34px;
+      height:34px;
+      border-radius:10px;
+      border:2px solid #aaa;
+      background:white;
+      cursor:pointer;
+      font-weight:900;
+      font-size:12px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.15s;
+      user-select:none;
+    }
+
+    .seat:hover{transform:scale(1.05)}
+
+    .seat.selected{
+      background:#111;
+      color:white;
+      border-color:#111;
+    }
+
+    .seat.booked{
+      background:#e60000;
+      color:white;
+      border-color:#e60000;
+      cursor:not-allowed;
+      opacity:0.9;
+    }
+
+    .legend{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      justify-content:center;
+      font-size:13px;
+      color:#444;
+      font-weight:900;
+    }
+
+    .dot{
+      display:inline-block;
+      width:14px;height:14px;
+      border-radius:5px;
+      margin-right:6px;
+      border:2px solid #aaa;
+      transform:translateY(2px);
+    }
+    .dot.free{background:white}
+    .dot.sel{background:#111;border-color:#111}
+    .dot.book{background:#e60000;border-color:#e60000}
+
+    .summary{
+      border:1px solid #ddd;
+      border-radius:18px;
+      padding:16px;
+      background:#fafafa;
+      margin-top:12px;
+    }
+
+    .summary h3{
+      margin:0 0 10px 0;
+      font-weight:900;
+    }
+
+    .line{
+      display:flex;
+      justify-content:space-between;
+      padding:6px 0;
+      font-weight:900;
+      color:#333;
+      gap:15px;
+    }
+
+    .total{
+      margin-top:10px;
+      border-top:1px solid #ddd;
+      padding-top:10px;
+      font-size:18px;
+      color:#111;
+    }
+
+    .ticket-wrap{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+    }
+
+    .ticket{
+      border:2px dashed #111;
+      padding:18px;
+      border-radius:18px;
+      max-width:720px;
+      width:100%;
+      background:white;
+      box-shadow:0 4px 18px rgba(0,0,0,0.07);
+    }
+
+    .ticket h2{
+      margin:0;
+      font-size:22px;
+      text-align:center;
+      font-weight:900;
+    }
+
+    .ticket .small{
+      text-align:center;
+      color:gray;
+      font-size:13px;
+      margin-top:6px;
+      font-weight:bold;
+    }
+
+    .ticket-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:16px;
+      font-weight:900;
+      font-size:14px;
+    }
+
+    .warn{
+      margin-top:15px;
+      padding:10px;
+      border-radius:12px;
+      background:#fff3cd;
+      border:1px solid #ffeeba;
+      font-weight:900;
+      color:#7a5a00;
+      text-align:center;
+    }
+
+    .center{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      padding:15px;
+    }
+
+    .modal-box{
+      width:520px;
+      max-width:95vw;
+      background:white;
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.25);
+    }
+
+    .modal-box h2{
+      margin:0 0 10px 0;
+      font-weight:900;
+    }
+
+    .modal-box label{
+      font-weight:900;
+      display:block;
+      margin-top:12px;
+      font-size:13px;
+    }
+
+    .modal-box input, .modal-box textarea{
+      width:100%;
+      padding:10px;
+      margin-top:6px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      font-weight:bold;
+      font-family:inherit;
+      resize:none;
+    }
+
+    .modal-actions{
+      margin-top:16px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .modal-actions button{flex:1}
+
+    .note{
+      margin-top:12px;
+      font-size:12px;
+      color:gray;
+      font-weight:bold;
+      line-height:1.4;
+    }
+
+    .food-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .food-item{
+      border:1px solid #ddd;
+      border-radius:16px;
+      padding:12px;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+
+    .food-name{
+      font-weight:900;
+      font-size:14px;
+    }
+
+    .food-price{
+      color:gray;
+      font-size:13px;
+      font-weight:900;
+      margin-top:3px;
+    }
+
+    .qty{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .qty button{
+      width:34px;height:34px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      background:#f2f2f2;
+      cursor:pointer;
+      font-weight:900;
+    }
+
+    .qty span{
+      font-weight:900;
+      width:30px;
+      text-align:center;
+    }
+
+    @media(max-width:720px){
+      main{padding:14px}
+      header{padding:14px}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-line">🎬 NSTQ CINEMA - NHẬT SIÊU</div>
+    <div class="sub" id="subText">Chọn phim → suất chiếu → ghế → đồ ăn → vé</div>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn gray" onclick="resetAll()">🔄 Reset</button>
+    <button class="btn dark" onclick="toggleAdmin()">⚙️ ADMIN</button>
+    <button class="btn blue" id="addMovieBtn" onclick="openAddMovie()" style="display:none;">➕ Thêm phim</button>
+  </div>
+</header>
+
+<main>
+  <div class="stepbar" id="stepbar"></div>
+  <div id="page"></div>
+</main>
+
+<!-- MODAL EDIT -->
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <h2>✏️ ADMIN - Chỉnh phim</h2>
+
+    <label>Tên phim:</label>
+    <input id="editName" type="text"/>
+
+    <label>Link Poster (jpg/png/webp):</label>
+    <input id="editPoster" type="text"/>
+
+    <label>Độ tuổi (K / T18 / T16...):</label>
+    <input id="editAge" type="text"/>
+
+    <label>Thời lượng (phút):</label>
+    <input id="editMinutes" type="number" min="1"/>
+
+    <label>Thể loại (ngăn cách bằng dấu phẩy):</label>
+    <input id="editGenres" type="text"/>
+
+    <label>Số rạp (VD: Rạp 1):</label>
+    <input id="editRoom" type="text"/>
+
+    <label>Suất chiếu (mỗi suất 1 dòng):</label>
+    <textarea id="editTimes" rows="7"></textarea>
+
+    <div class="modal-actions">
+      <button class="btn dark" onclick="saveEditMovie()">💾 Lưu</button>
+      <button class="btn red" onclick="deleteMovie()">🗑 Xóa</button>
+      <button class="btn gray" onclick="closeEditModal()">Đóng</button>
+    </div>
+
+    <div class="note">
+      ⚠️ Chỉnh xong sẽ lưu trong máy (localStorage).<br/>
+      Suất chiếu nhập dạng <b>HH:MM</b> (VD: 08:05).
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADD -->
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h2>➕ ADMIN - Thêm phim mới</h2>
+
+    <label>Tên phim:</label>
+    <input id="addName" type="text"/>
+
+    <label>Poster (link):</label>
+    <input id="addPoster" type="text"/>
+
+    <label>Độ tuổi:</label>
+    <input id="addAge" type="text" value="K"/>
+
+    <label>Thời lượng (phút):</label>
+    <input id="addMinutes" type="number" value="120"/>
+
+    <label>Thể loại (phẩy):</label>
+    <input id="addGenres" type="text" value="Gia đình"/>
+
+    <label>Số rạp:</label>
+    <input id="addRoom" type="text" value="Rạp 1"/>
+
+    <label>Suất chiếu (mỗi suất 1 dòng):</label>
+    <textarea id="addTimes" rows="7">08:05
+10:20
+12:30
+15:15
+19:40</textarea>
+
+    <div class="modal-actions">
+      <button class="btn dark" onclick="saveAddMovie()">💾 Thêm</button>
+      <button class="btn gray" onclick="closeAddMovie()">Đóng</button>
+    </div>
+
+    <div class="note">
+      Khi thêm phim mới, hệ thống sẽ tự tạo ID.
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   STORAGE KEYS
+========================= */
+const KEY_MOVIES = "NSTQ_MOVIES_STAFF";
+const KEY_BOOKED = "NSTQ_BOOKED_SEATS_STAFF";
+const KEY_ADMIN = "NSTQ_ADMIN_STAFF";
+
+/* =========================
+   DEFAULT MOVIES (4 phim)
+========================= */
+const defaultMovies = [
+  {
+    id:"m1",
+    name:"Báu Vật Trời Cho",
+    age:"K",
+    minutes:124,
+    genres:["Gia đình","Hài"],
+    room:"Rạp 1",
+    poster:"https://i.imgur.com/7jQxgKc.jpg",
+    times:["08:15","16:30","20:40"]
+  },
+  {
+    id:"m2",
+    name:"Thỏ Ơi",
+    age:"T18",
+    minutes:118,
+    genres:["Gia đình","Tình cảm","Hài nhẹ"],
+    room:"Rạp 2",
+    poster:"https://i.imgur.com/6WqX9qP.jpg",
+    times:["08:20","09:00","10:30","11:15","12:45","13:30","15:45","17:15","18:00","20:15","21:40","22:30"]
+  },
+  {
+    id:"m3",
+    name:"Mùi Phở",
+    age:"K",
+    minutes:111,
+    genres:["Gia đình","Chữa lành"],
+    room:"Rạp 3",
+    poster:"https://i.imgur.com/6D7z2lG.jpg",
+    times:["14:40","18:45"]
+  },
+  {
+    id:"m4",
+    name:"Nhà Ba Tôi Một Phòng",
+    age:"K",
+    minutes:126,
+    genres:["Gia đình","Hài"],
+    room:"Rạp 4",
+    poster:"https://i.imgur.com/bWQpGvK.jpg",
+    times:["10:20","12:30","15:00","19:30"]
+  }
+];
+
+/* =========================
+   FOOD MENU (4 nước 10k + 4 bắp)
+========================= */
+const drinks = [
+  { id:"d1", name:"Coca", price:10000 },
+  { id:"d2", name:"Pepsi", price:10000 },
+  { id:"d3", name:"Sprite", price:10000 },
+  { id:"d4", name:"Fanta", price:10000 }
+];
+
+const popcorns = [
+  { id:"p1", name:"Bắp Nhỏ", price:25000 },
+  { id:"p2", name:"Bắp Vừa", price:35000 },
+  { id:"p3", name:"Bắp Lớn", price:45000 },
+  { id:"p4", name:"Bắp Phô Mai", price:50000 }
+];
+
+const seatPrice = 70000;
+
+/* =========================
+   STATE
+========================= */
+let state = {
+  step: 1,
+  selectedMovieId: null,
+  selectedTime: null,
+  selectedSeats: [],
+  foodQty: {},
+  customerName: "Khách",
+  branch: "NSTQ CINEMA",
+  address: "NSTQ PLAZA - Lầu 4",
+  khuVuc: "NSTQ"
+};
+
+let adminMode = localStorage.getItem(KEY_ADMIN) === "true";
+let editingMovieId = null;
+
+/* =========================
+   HELPERS
+========================= */
+function formatVND(n){
+  return n.toLocaleString("vi-VN") + " VNĐ";
+}
+
+function saveMovies(movies){
+  localStorage.setItem(KEY_MOVIES, JSON.stringify(movies));
+}
+
+function loadMovies(){
+  const data = localStorage.getItem(KEY_MOVIES);
+  if(!data){
+    saveMovies(defaultMovies);
+    return defaultMovies;
+  }
+  try{
+    const parsed = JSON.parse(data);
+    if(!Array.isArray(parsed) || parsed.length === 0){
+      saveMovies(defaultMovies);
+      return defaultMovies;
+    }
+    return parsed;
+  }catch(e){
+    saveMovies(defaultMovies);
+    return defaultMovies;
+  }
+}
+
+function loadBooked(){
+  return JSON.parse(localStorage.getItem(KEY_BOOKED) || "{}");
+}
+
+function saveBooked(obj){
+  localStorage.setItem(KEY_BOOKED, JSON.stringify(obj));
+}
+
+function getMovie(){
+  const movies = loadMovies();
+  return movies.find(m => m.id === state.selectedMovieId);
+}
+
+function getShowKey(movieId, time){
+  return movieId + "_" + time;
+}
+
+function normalizeTime(t){
+  return t.trim().replace("h",":").replace("H",":");
+}
+
+function calcFoodTotal(){
+  let total = 0;
+
+  [...drinks, ...popcorns].forEach(item=>{
+    const qty = state.foodQty[item.id] || 0;
+    total += qty * item.price;
+  });
+
+  return total;
+}
+
+/* =========================
+   SOLD OUT CHECK
+========================= */
+function getSoldOutStatus(movieId, time){
+  const booked = loadBooked();
+  const key = getShowKey(movieId, time);
+  const bookedSeats = booked[key] || [];
+  return bookedSeats.length >= 60; // 6 rows x 10 seats
+}
+
+function isMovieAllSoldOut(movie){
+  return movie.times.every(t => getSoldOutStatus(movie.id, t));
+}
+
+/* =========================
+   STEP UI
+========================= */
+function renderStepbar(){
+  const steps = [
+    "Chọn phim",
+    "Chọn ghế",
+    "Đồ ăn",
+    "Thanh toán",
+    "Vé"
+  ];
+
+  const el = document.getElementById("stepbar");
+  el.innerHTML = "";
+
+  steps.forEach((s,i)=>{
+    const div = document.createElement("div");
+    div.className = "step " + ((i+1)===state.step ? "active":"");
+    div.textContent = (i+1)+". "+s;
+    el.appendChild(div);
+  });
+}
+
+function goStep(n){
+  state.step = n;
+  render();
+}
+
+/* =========================
+   RENDER APP
+========================= */
+function render(){
+  renderStepbar();
+  document.getElementById("addMovieBtn").style.display = adminMode ? "inline-block" : "none";
+
+  const page = document.getElementById("page");
+  page.innerHTML = "";
+
+  if(state.step === 1) renderMoviesPage(page);
+  if(state.step === 2) renderSeatsPage(page);
+  if(state.step === 3) renderFoodPage(page);
+  if(state.step === 4) renderPaymentPage(page);
+  if(state.step === 5) renderTicketPage(page);
+}
+
+/* =========================
+   PAGE 1: MOVIES LIST
+========================= */
+function renderMoviesPage(page){
+  const movies = loadMovies();
+  const soldOutMovies = movies.filter(m => isMovieAllSoldOut(m));
+
+  if(soldOutMovies.length > 0){
+    const warn = document.createElement("div");
+    warn.className = "warn-box";
+    warn.innerHTML = "⚠️ CẢNH BÁO: " + soldOutMovies.map(m=>`<b>${m.name}</b>`).join(", ") + " đã hết ghế tất cả suất chiếu!";
+    page.appendChild(warn);
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  movies.forEach(movie=>{
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const allSold = isMovieAllSoldOut(movie);
+
+    card.innerHTML = `
+      ${adminMode ? `<button class="edit-mini" onclick="openEditModal('${movie.id}')">✏️ Chỉnh</button>` : ""}
+
+      <div class="movie">
+        <img class="poster" src="${movie.poster}" onerror="this.src='https://via.placeholder.com/92x128?text=Poster'">
+
+        <div style="flex:1;">
+          <h2>${movie.name}</h2>
+          <div class="rap-line">${movie.room}</div>
+
+          <div class="meta">
+            <b>${movie.age}</b> · ${movie.minutes} phút
+          </div>
+
+          <div class="tags">
+            ${movie.genres.map(g=>`<span class="tag">${g}</span>`).join("")}
+          </div>
+
+          <div class="type-line">2D Phụ Đề</div>
+
+          <div class="times">
+            ${movie.times.map(t=>{
+              const sold = getSoldOutStatus(movie.id, t);
+              return `<button class="time-btn ${sold ? "soldout":"available"}" onclick="chooseMovieAndTime('${movie.id}','${t}', ${sold})">${t}</button>`;
+            }).join("")}
+          </div>
+
+          ${allSold ? `<div class="meta" style="margin-top:10px;color:#e60000;font-weight:900;">⚠️ PHIM NÀY ĐÃ HẾT, VUI LÒNG CHỌN PHIM KHÁC</div>` : ""}
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  page.appendChild(grid);
+}
+
+function chooseMovieAndTime(movieId, time, sold){
+  if(sold){
+    alert("Suất chiếu này đã hết ghế!");
+    return;
+  }
+  state.selectedMovieId = movieId;
+  state.selectedTime = time;
+  state.selectedSeats = [];
+  state.foodQty = {};
+  goStep(2);
+}
+
+/* =========================
+   PAGE 2: SEATS
+========================= */
+function renderSeatsPage(page){
+  const movie = getMovie();
+  if(!movie || !state.selectedTime){
+    goStep(1);
+    return;
+  }
+
+  const bookedObj = loadBooked();
+  const key = getShowKey(movie.id, state.selectedTime);
+  const bookedSeats = bookedObj[key] || [];
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h2 style="margin:0;font-weight:900;">🪑 CHỌN GHẾ</h2>
+    <div class="meta" style="margin-top:6px;font-weight:900;">
+      ${movie.name} · ${state.selectedTime} · ${movie.room}
+    </div>
+  `;
+
+  const screen = document.createElement("div");
+  screen.className = "screen";
+  screen.textContent = "MÀN HÌNH";
+  card.appendChild(screen);
+
+  const seatArea = document.createElement("div");
+  seatArea.className = "seat-area";
+
+  const rows = ["A","B","C","D","E","F"];
+  const cols = 10;
+
+  rows.forEach(r=>{
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "row";
+    rowDiv.innerHTML = `<div class="row-label">${r}</div>`;
+
+    for(let c=1;c<=cols;c++){
+      const seatId = r + c;
+      const seat = document.createElement("div");
+      seat.className = "seat";
+      seat.textContent = c;
+
+      if(bookedSeats.includes(seatId)){
+        seat.classList.add("booked");
+      }
+
+      if(state.selectedSeats.includes(seatId)){
+        seat.classList.add("selected");
+      }
+
+      seat.onclick = ()=>{
+        if(bookedSeats.includes(seatId)) return;
+        toggleSeat(seatId);
+      };
+
+      rowDiv.appendChild(seat);
+    }
+
+    seatArea.appendChild(rowDiv);
+  });
+
+  card.appendChild(seatArea);
+
+  const legend = document.createElement("div");
+  legend.className = "legend";
+  legend.innerHTML = `
+    <div><span class="dot free"></span>Trống</div>
+    <div><span class="dot sel"></span>Đang chọn</div>
+    <div><span class="dot book"></span>Đã bán</div>
+  `;
+  card.appendChild(legend);
+
+  const sum = document.createElement("div");
+  sum.className = "summary";
+
+  sum.innerHTML = `
+    <h3>Thông tin ghế</h3>
+    <div class="line"><span>Ghế đã chọn</span><span>${state.selectedSeats.join(", ") || "Chưa chọn"}</span></div>
+    <div class="line"><span>Giá vé (1 ghế)</span><span>${formatVND(seatPrice)}</span></div>
+    <div class="line total"><span>Tổng tiền vé</span><span>${formatVND(state.selectedSeats.length * seatPrice)}</span></div>
+  `;
+
+  card.appendChild(sum);
+
+  const actions = document.createElement("div");
+  actions.style.marginTop = "14px";
+  actions.style.display = "flex";
+  actions.style.gap = "10px";
+  actions.style.flexWrap = "wrap";
+
+  actions.innerHTML = `
+    <button class="btn gray" onclick="goStep(1)">⬅ Quay lại</button>
+    <button class="btn dark" onclick="goFood()">Tiếp tục ➜</button>
+  `;
+
+  card.appendChild(actions);
+  page.appendChild(card);
+}
+
+function toggleSeat(seatId){
+  if(state.selectedSeats.includes(seatId)){
+    state.selectedSeats = state.selectedSeats.filter(s=>s!==seatId);
+  }else{
+    state.selectedSeats.push(seatId);
+  }
+  render();
+}
+
+function goFood(){
+  if(state.selectedSeats.length === 0){
+    alert("Chọn ít nhất 1 ghế nha!");
+    return;
+  }
+  goStep(3);
+}
+
+/* =========================
+   PAGE 3: FOOD
+========================= */
+function renderFoodPage(page){
+  const movie = getMovie();
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h2 style="margin:0;font-weight:900;">🍿 ĐỒ ĂN - NƯỚC UỐNG</h2>
+    <div class="meta" style="margin-top:6px;font-weight:900;">
+      ${movie.name} · ${state.selectedTime} · Ghế: ${state.selectedSeats.join(", ")}
+    </div>
+
+    <h3 style="margin-top:16px;margin-bottom:8px;font-weight:900;">🥤 Nước ngọt (10.000đ)</h3>
+    <div class="food-grid" id="drinkList"></div>
+
+    <h3 style="margin-top:16px;margin-bottom:8px;font-weight:900;">🍿 Bắp</h3>
+    <div class="food-grid" id="popList"></div>
+  `;
+
+  page.appendChild(card);
+
+  const drinkList = card.querySelector("#drinkList");
+  const popList = card.querySelector("#popList");
+
+  drinks.forEach(d=>{
+    drinkList.appendChild(renderFoodItem(d));
+  });
+
+  popcorns.forEach(p=>{
+    popList.appendChild(renderFoodItem(p));
+  });
+
+  const ticketTotal = state.selectedSeats.length * seatPrice;
+  const foodTotal = calcFoodTotal();
+  const total = ticketTotal + foodTotal;
+
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  sum.innerHTML = `
+    <h3>Tổng kết</h3>
+    <div class="line"><span>Tiền vé</span><span>${formatVND(ticketTotal)}</span></div>
+    <div class="line"><span>Đồ ăn - nước</span><span>${formatVND(foodTotal)}</span></div>
+    <div class="line total"><span>TỔNG CỘNG</span><span>${formatVND(total)}</span></div>
+  `;
+  card.appendChild(sum);
+
+  const actions = document.createElement("div");
+  actions.style.marginTop = "14px";
+  actions.style.display = "flex";
+  actions.style.gap = "10px";
+  actions.style.flexWrap = "wrap";
+
+  actions.innerHTML = `
+    <button class="btn gray" onclick="goStep(2)">⬅ Quay lại</button>
+    <button class="btn dark" onclick="goStep(4)">Thanh toán ➜</button>
+  `;
+
+  card.appendChild(actions);
+}
+
+function renderFoodItem(item){
+  const qty = state.foodQty[item.id] || 0;
+
+  const div = document.createElement("div");
+  div.className = "food-item";
+  div.innerHTML = `
+    <div>
+      <div class="food-name">${item.name}</div>
+      <div class="food-price">${formatVND(item.price)}</div>
+    </div>
+
+    <div class="qty">
+      <button onclick="changeFood('${item.id}',-1)">-</button>
+      <span>${qty}</span>
+      <button onclick="changeFood('${item.id}',1)">+</button>
+    </div>
+  `;
+
+  return div;
+}
+
+function changeFood(id, delta){
+  const cur = state.foodQty[id] || 0;
+  const next = cur + delta;
+  if(next < 0) return;
+  state.foodQty[id] = next;
+  render();
+}
+
+/* =========================
+   PAGE 4: PAYMENT
+========================= */
+function renderPaymentPage(page){
+  const movie = getMovie();
+
+  const ticketTotal = state.selectedSeats.length * seatPrice;
+  const foodTotal = calcFoodTotal();
+  const total = ticketTotal + foodTotal;
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h2 style="margin:0;font-weight:900;">💳 THANH TOÁN</h2>
+
+    <div class="summary">
+      <h3>Thông tin</h3>
+      <div class="line"><span>Rạp</span><span>${state.branch}</span></div>
+      <div class="line"><span>Địa chỉ</span><span>${state.address}</span></div>
+      <div class="line"><span>Khu vực</span><span>${state.khuVuc}</span></div>
+      <div class="line"><span>Phim</span><span>${movie.name}</span></div>
+      <div class="line"><span>Suất chiếu</span><span>${state.selectedTime}</span></div>
+      <div class="line"><span>Ghế</span><span>${state.selectedSeats.join(", ")}</span></div>
+      <div class="line"><span>Tiền vé</span><span>${formatVND(ticketTotal)}</span></div>
+      <div class="line"><span>Đồ ăn</span><span>${formatVND(foodTotal)}</span></div>
+      <div class="line total"><span>TỔNG</span><span>${formatVND(total)}</span></div>
+    </div>
+
+    <div style="margin-top:14px">
+      <label style="font-weight:900">Tên khách:</label>
+      <input id="customerName" value="${state.customerName}" style="width:100%;padding:10px;border-radius:12px;border:1px solid #ccc;margin-top:6px;font-weight:bold">
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn gray" onclick="goStep(3)">⬅ Quay lại</button>
+      <button class="btn red" onclick="confirmPay()">XÁC NHẬN THANH TOÁN</button>
+    </div>
+  `;
+
+  page.appendChild(card);
+}
+
+function confirmPay(){
+  const name = document.getElementById("customerName").value.trim();
+  if(name) state.customerName = name;
+
+  const movie = getMovie();
+  const bookedObj = loadBooked();
+  const key = getShowKey(movie.id, state.selectedTime);
+
+  if(!bookedObj[key]) bookedObj[key] = [];
+
+  state.selectedSeats.forEach(seat=>{
+    if(!bookedObj[key].includes(seat)){
+      bookedObj[key].push(seat);
+    }
+  });
+
+  saveBooked(bookedObj);
+  goStep(5);
+}
+
+/* =========================
+   PAGE 5: TICKET
+========================= */
+function renderTicketPage(page){
+  const movie = getMovie();
+
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2,"0");
+  const mm = String(today.getMonth()+1).padStart(2,"0");
+  const yyyy = today.getFullYear();
+
+  const ticketTotal = state.selectedSeats.length * seatPrice;
+  const foodTotal = calcFoodTotal();
+  const total = ticketTotal + foodTotal;
+
+  let foodLines = [];
+  [...drinks, ...popcorns].forEach(item=>{
+    const qty = state.foodQty[item.id] || 0;
+    if(qty > 0){
+      foodLines.push(`${item.name} x${qty}`);
+    }
+  });
+
+  const ticketWrap = document.createElement("div");
+  ticketWrap.className = "ticket-wrap";
+
+  const ticket = document.createElement("div");
+  ticket.className = "ticket";
+  ticket.id = "ticketBox";
+
+  ticket.innerHTML = `
+    <h2>🎟️ NSTQ CINEMA</h2>
+    <div class="small">VÉ XEM PHIM - VUI LÒNG ĐƯA VÉ CHO NHÂN VIÊN SOÁT VÉ</div>
+
+    <div class="ticket-grid">
+      <div>Ngày:</div><div>${dd}/${mm}/${yyyy}</div>
+      <div>Rạp:</div><div>${state.branch}</div>
+      <div>Địa chỉ:</div><div>${state.address}</div>
+      <div>Khu vực:</div><div>${state.khuVuc}</div>
+
+      <div>Khách:</div><div>${state.customerName}</div>
+      <div>Phim:</div><div>${movie.name}</div>
+      <div>Rạp chiếu:</div><div>${movie.room}</div>
+      <div>Suất chiếu:</div><div>${state.selectedTime}</div>
+      <div>Số ghế:</div><div>${state.selectedSeats.join(", ")}</div>
+
+      <div>Đồ ăn:</div><div>${foodLines.join(", ") || "Không"}</div>
+
+      <div>Tiền vé:</div><div>${formatVND(ticketTotal)}</div>
+      <div>Đồ ăn:</div><div>${formatVND(foodTotal)}</div>
+      <div><b>Tổng cộng:</b></div><div><b>${formatVND(total)}</b></div>
+    </div>
+
+    <div class="warn">⚠️ KHÔNG MANG ĐỒ ĂN, THỨC UỐNG BÊN NGOÀI VÀO RẠP</div>
+  `;
+
+  const actions = document.createElement("div");
+  actions.className = "center";
+  actions.innerHTML = `
+    <button class="btn gray" onclick="resetOrder()">🗑 Hủy đơn</button>
+    <button class="btn blue" onclick="downloadTicketPNG()">📥 Tải vé PNG</button>
+    <button class="btn green" onclick="finishDone()">✅ Hoàn thành</button>
+  `;
+
+  ticketWrap.appendChild(ticket);
+  ticketWrap.appendChild(actions);
+
+  page.appendChild(ticketWrap);
+}
+
+function downloadTicketPNG(){
+  const ticket = document.getElementById("ticketBox");
+
+  html2canvas(ticket, {scale:3}).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = "ve-nstq-cinema.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+
+function finishDone(){
+  alert("Hoàn thành! Cảm ơn quý khách ❤️");
+  resetOrder();
+  goStep(1);
+}
+
+/* =========================
+   CANCEL ORDER
+========================= */
+function resetOrder(){
+  state.selectedMovieId = null;
+  state.selectedTime = null;
+  state.selectedSeats = [];
+  state.foodQty = {};
+  state.customerName = "Khách";
+  goStep(1);
+}
+
+/* =========================
+   ADMIN
+========================= */
+function toggleAdmin(){
+  adminMode = !adminMode;
+  localStorage.setItem(KEY_ADMIN, adminMode ? "true":"false");
+  alert(adminMode ? "Đã bật ADMIN!" : "Đã tắt ADMIN!");
+  render();
+}
+
+function openEditModal(movieId){
+  const movies = loadMovies();
+  const movie = movies.find(m=>m.id===movieId);
+  if(!movie) return;
+
+  editingMovieId = movieId;
+
+  document.getElementById("editName").value = movie.name;
+  document.getElementById("editPoster").value = movie.poster;
+  document.getElementById("editAge").value = movie.age;
+  document.getElementById("editMinutes").value = movie.minutes;
+  document.getElementById("editGenres").value = movie.genres.join(", ");
+  document.getElementById("editRoom").value = movie.room;
+  document.getElementById("editTimes").value = movie.times.join("\n");
+
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function closeEditModal(){
+  document.getElementById("editModal").style.display = "none";
+}
+
+function saveEditMovie(){
+  const name = document.getElementById("editName").value.trim();
+  const poster = document.getElementById("editPoster").value.trim();
+  const age = document.getElementById("editAge").value.trim();
+  const minutes = parseInt(document.getElementById("editMinutes").value);
+  const genres = document.getElementById("editGenres").value.split(",").map(x=>x.trim()).filter(x=>x);
+  const room = document.getElementById("editRoom").value.trim();
+  const timesRaw = document.getElementById("editTimes").value.split("\n").map(x=>normalizeTime(x)).filter(x=>x);
+
+  if(!name || !poster || !age || !minutes || genres.length===0 || !room || timesRaw.length===0){
+    alert("Nhập đầy đủ thông tin nha!");
+    return;
+  }
+
+  const movies = loadMovies();
+  const movie = movies.find(m=>m.id===editingMovieId);
+  if(!movie) return;
+
+  movie.name = name;
+  movie.poster = poster;
+  movie.age = age;
+  movie.minutes = minutes;
+  movie.genres = genres;
+  movie.room = room;
+  movie.times = timesRaw;
+
+  saveMovies(movies);
+  closeEditModal();
+  render();
+}
+
+function deleteMovie(){
+  if(!confirm("Xóa phim này luôn?")) return;
+
+  let movies = loadMovies();
+  movies = movies.filter(m=>m.id!==editingMovieId);
+
+  saveMovies(movies);
+  closeEditModal();
+  render();
+}
+
+/* =========================
+   ADD MOVIE
+========================= */
+function openAddMovie(){
+  document.getElementById("addModal").style.display = "flex";
+}
+
+function closeAddMovie(){
+  document.getElementById("addModal").style.display = "none";
+}
+
+function saveAddMovie(){
+  const name = document.getElementById("addName").value.trim();
+  const poster = document.getElementById("addPoster").value.trim();
+  const age = document.getElementById("addAge").value.trim();
+  const minutes = parseInt(document.getElementById("addMinutes").value);
+  const genres = document.getElementById("addGenres").value.split(",").map(x=>x.trim()).filter(x=>x);
+  const room = document.getElementById("addRoom").value.trim();
+  const times = document.getElementById("addTimes").value.split("\n").map(x=>normalizeTime(x)).filter(x=>x);
+
+  if(!name || !poster || !age || !minutes || genres.length===0 || !room || times.length===0){
+    alert("Nhập đầy đủ thông tin nha!");
+    return;
+  }
+
+  const movies = loadMovies();
+  const id = "m" + Date.now();
+
+  movies.push({
+    id,
+    name,
+    age,
+    minutes,
+    genres,
+    room,
+    poster,
+    times
+  });
+
+  saveMovies(movies);
+  closeAddMovie();
+  render();
+}
+
+/* =========================
+   RESET ALL
+========================= */
+function resetAll(){
+  if(confirm("Reset toàn bộ dữ liệu? (phim + ghế đã bán)")){
+    localStorage.removeItem(KEY_MOVIES);
+    localStorage.removeItem(KEY_BOOKED);
+    localStorage.removeItem(KEY_ADMIN);
+
+    adminMode = false;
+    resetOrder();
+    render();
+  }
+}
+
+/* =========================
+   START
+========================= */
+render();
+</script>
+
+</body>
+</html>
